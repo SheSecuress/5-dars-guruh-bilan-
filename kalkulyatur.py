@@ -15,8 +15,8 @@ label.resize(300,30)
 text = QLineEdit(oyna)
 text.move(10,10)
 
-btn = QPushButton(oyna)
-btn.move(10,40)
+button = QPushButton(oyna)
+button.move(10,40)
 
 def click():
     amal = text.text().split(" ")
@@ -40,6 +40,6 @@ def click():
         label.setText(res)
         print(label.text())
 
-btn.clicked.connect(click)
+button.clicked.connect(click)
 oyna.show()
 sys.exit(app.exec_())

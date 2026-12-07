@@ -47,10 +47,3 @@ def check():
 btn.clicked.connect(check)
 oyna.show()
 sys.exit(app.exec_())
-echo "# 5-dars-guruh-bilan-" >> README.md
-git init
-git add .
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/SheSecuress/5-dars-guruh-bilan-.git
-git push -u origin main

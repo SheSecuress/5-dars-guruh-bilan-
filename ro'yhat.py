@@ -1,35 +1,41 @@
 import sys
-from PyQt5.QtWidgets import QApplication, QWidget,QLabel, QLineEdit, QPushButton
+from PyQt5.QtWidgets import QApplication, QWidget,QLabel, QLineEdit, QPushButton,QVBoxLayout
 
 app = QApplication(sys.argv)
 
 oyna = QWidget()
 oyna.setWindowTitle("Ro'yhatdan o'tish")
 oyna.resize(400,200)
-
-label = QLabel("",oyna)
-label.move(30,70)
-label.resize(300,150)
+layout = QVBoxLayout()
 
 name = QLineEdit(oyna)
-name.move(10,20)
-name.resize(150,40)
 name.setPlaceholderText("First name: ")
+layout.addWidget(name)
 
 name1= QLineEdit(oyna)
-name1.move(10,60)
-name1.resize(150,40)
 name1.setPlaceholderText("Last name:")
+layout.addWidget(name1)
 
 num = QLineEdit(oyna)
-num.move(10,100)
-num.resize(150,40)
 num.setPlaceholderText("Phone Number:")
+layout.addWidget(num)
 
+button = QPushButton("Add new contact",oyna)
+button.move(10,150)
+layout.addWidget(button)
 
-btn = QPushButton("Add new contact",oyna)
-btn.move(10,150)
+label = QLabel("",oyna)
+layout.addWidget(label)
 
+oyna.setLayout(layout)
+
+def show_name():
+    ism = name.text()
+    ism1 = name1.text()
+    phone = num.text()
+    label.setText(f"First name:{ism}\nLast name: {ism1}\nPhone number: {phone}")
+
+button.clicked.connect(show_name)
 oyna.show()
 sys.exit(app.exec_())
 
